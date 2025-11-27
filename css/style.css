@@ -448,11 +448,23 @@
   .h-80 {
     height: calc(var(--spacing) * 80);
   }
+  .h-128 {
+    height: calc(var(--spacing) * 128);
+  }
+  .h-142 {
+    height: calc(var(--spacing) * 142);
+  }
   .h-\[80vh\] {
     height: 80vh;
   }
+  .h-\[88vh\] {
+    height: 88vh;
+  }
   .h-\[90px\] {
     height: 90px;
+  }
+  .h-\[94vh\] {
+    height: 94vh;
   }
   .h-\[200px\] {
     height: 200px;
