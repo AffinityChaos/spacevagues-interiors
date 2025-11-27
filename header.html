@@ -1,0 +1,315 @@
+<div class="top-header bg-space-vagues w-full py-2 hidden md:block px-8 lg:px-16 xl:px-20 2xl:px-20">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between">
+            <div class="social flex gap-3">
+                <a href="#!"
+                    class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-blue-800 text-xs 3xl:text-lg transition duration-200"><i
+                        class="fa-brands fa-facebook-f"></i></a>
+                <a href="#!"
+                    class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-pink-600 text-xs 3xl:text-lg transition duration-200"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="#!"
+                    class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-blue-700 text-xs 3xl:text-lg transition duration-200"><i
+                        class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#!"
+                    class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-gray-800 text-xs 3xl:text-lg transition duration-200"><i
+                        class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            <div class="flex gap-4">
+                <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in text-xs">
+                    <i class="fa-solid fa-envelope mr-1"></i><a href="mailto:"
+                        class="font-light tracking-wider">info@spacevogues.com</a>
+                </p>
+                <div class="h-100% border border-gray-300/20 ">
+
+                </div>
+                <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in text-xs">
+                    <i class="fa-solid fa-phone mr-1"></i><a href="tel:" class="font-light tracking-wider">+91-92115
+                        15668</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+<header x-data="{ scrolled: false }"
+    x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 150 })"
+    :class="scrolled ? 'bg-white shadow-md' : 'bg-white'"
+    class="sticky top-0 left-0 w-full z-50 transition duration-300 ease-in-out shadow-md">
+    <div class="px-4 md:px-8 lg:px-16 xl:px-20 2xl:px-20">
+        <div class="max-w-7xl mx-auto flex justify-between xl:justify-between items-center py-3">
+            <!-- DESKTOP NAV -->
+
+            <!-- LOGO -->
+            <a href="index.php">
+                <img alt="Space Vagues" class="transition duration-300 ease-in-out h-16 md:h-18"
+                    src="./assets/logo.avif">
+            </a>
+
+            <!-- DESKTOP NAV -->
+            <nav class="hidden lg:flex space-x-12 items-center font-medium text-gray-700">
+                <a href="index.php" class="nav-link xl:text-base transition font-['Libertinus Sans']  scroll ">Home</a>
+                <a href="about.php" class="nav-link xl:text-base transition">About
+                    Us</a>
+
+                <!-- Submenu Example -->
+                <div class="relative group">
+                    <a href="interior.php" class="nav-link  flex items-center gap-1 xl:text-base transition">
+                        Our Collection
+                        <!-- Down Arrow -->
+                        <svg class="w-4 h-4 group-hover:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                        <!-- Up Arrow -->
+                        <svg class="w-4 h-4 hidden group-hover:inline-block" fill="none" stroke="currentColor"
+                            stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                        </svg>
+                    </a>
+                    <!-- Dropdown -->
+                    <div :class="scrolled ? 'top-22' : ''"
+                        class="fixed w-full mt-2 left-0 bg-white border border-gray-100 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 ease-in px-20 xl:px-20 z-1000">
+                        <div class="max-w-7xl mx-auto py-12">
+                            <div class="grid xl:grid-cols-4 gap-8">
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_chair.jpeg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Corporate
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_sofa.jpg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Co-working
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_lighting.avif" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Education
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_accessories.jpg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Hospitality
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_chair.jpeg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Airport
+                                                Furniture </a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_sofa.jpg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Healthcare
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_lighting.avif" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white text-shadow-md">Loose
+                                                Furniture</a>
+                                            <div
+                                                class="absolute right-4 xl:-top-32 2xl:-top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <!--  -->
+                                <div class="group">
+                                    <div class="w-full overflow-hidden relative">
+                                        <img src="assets/index_images/collection_accessories.jpg" alt=""
+                                            class=" w-full h-[200px] 2xl:h-60 object-fill ">
+                                        <div class="w-full px-3 py-2 absolute z-10 bottom-0">
+                                            <a href=""
+                                                class="text-lg inline-block tracking-wide uppercase  text-white">Matressess</a>
+                                            <div
+                                                class="absolute right-4 -top-40 w-12 h-12 bg-white flex items-center justify-center text-2xl -translate-y-6 rounded-md">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <a href="blogs.php" class="nav-link xl:text-base transition">Blogs</a>
+                <a href="contact.php" class="nav-link xl:text-base transition">Contact
+                    Us</a>
+
+
+            </nav>
+            <button class="px-6 lg:px-8 py-3 rounded-full border border-gray-200 btn btn-dark order-1 lg:order-0">
+                <span class="z-10 relative text-xs lg:text-base font-light">Show Now</span>
+            </button>
+
+            <!-- mobile -->
+            <div class="lg:hidden py-5" x-data="{ open: false }">
+                <button @click="open = !open" class="focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                        <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
+                            stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Dropdown -->
+                <div x-show="open" x-transition
+                    class="absolute z-100 top-24 left-0 w-full bg-white border-t border-gray-200 shadow-md"
+                    style="display: none;">
+                    <div class="flex flex-col p-4 space-y-4">
+
+                        <a href="index.html"
+                            class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Home</a>
+                        <a href="about.html"
+                            class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">About
+                            Us</a>
+
+                        <!-- Mobile Submenu Accordion -->
+                        <div x-data="{ openSub: false }">
+                            <button @click="openSub = !openSub"
+                                class="flex justify-between items-center text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in w-full">
+                                Our Collection
+                                <svg :class="{'rotate-180': openSub}" class="w-4 h-4 transform transition-transform"
+                                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+                            <div x-show="openSub" x-transition class="pl-4 mt-2 space-y-2" style="display: none;">
+                                <a href="#!"
+                                    class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Chair</a>
+                                <a href="#!"
+                                    class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Sofa</a>
+                                <a href="#!"
+                                    class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Lighting</a>
+                                <a href="#!"
+                                    class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Accesories</a>
+                            </div>
+                        </div>
+                        <a href="blogs.html"
+                            class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Blogs</a>
+                        <a href="contact.html"
+                            class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Contact
+                            Us</a>
+                        <div>
+                            <h5 class="text-xl 2xl:text-2xl font-normal mb-4 text-space-vagues tracking-widest">Get In
+                                Touch</h5>
+                            <div class="flex flex-col gap-y-2 text-space-vagues">
+                                <p class="font-light"><i class="fa-solid fa-location-dot mr-1 "></i>Khasra
+                                    No. 6, 1, Taj
+                                    Hwy, opposite Gaur City-2, Village, Haibatpur, Noida, Ghaziabad, Uttar Pradesh
+                                    201009
+                                </p>
+                                <p class="font-light hover:text-primary transition-all duration-200 ease-in">
+                                    <i class="fa-solid fa-envelope mr-1"></i><a href="mailto:"
+                                        class="font-light tracking-wider">info@spacevogues.com</a>
+                                </p>
+                                <p class="font-light hover:text-primary transition-all duration-200 ease-in">
+                                    <i class="fa-solid fa-phone mr-1"></i><a href="tel:"
+                                        class="font-light tracking-wider">+91-92115
+                                        15668</a>
+                                </p>
+                            </div>
+                            <div class="social flex space-x-3 mt-4 text-white">
+                                <a href="#!"
+                                    class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-blue-800 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                        class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#!"
+                                    class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-pink-600 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                        class="fa-brands fa-instagram"></i></a>
+                                <a href="#!"
+                                    class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-blue-700 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                        class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#!"
+                                    class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-gray-900 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                        class="fa-brands fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

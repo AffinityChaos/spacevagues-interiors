@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FURNITURE WEBPAGE LAYOUT</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fixedIcon = document.getElementById('fixed-icon');
+
+            function toggleIcon() {
+                if (window.scrollY > 200) {
+                    fixedIcon.classList.remove('opacity-0', 'pointer-events-none');
+                    fixedIcon.classList.add('opacity-100');
+                } else {
+                    fixedIcon.classList.add('opacity-0', 'pointer-events-none');
+                    fixedIcon.classList.remove('opacity-100');
+                }
+            }
+
+            toggleIcon();           // run once on initial load
+            window.addEventListener('scroll', toggleIcon);
+
+        })
+    </script>
+    <div class="fixed pop-up-form bottom-32 right-5 z-80" id="pop-up">
+        <a class="group">
+            <button class="bg-space-vagues/80 text-white/80 px-3 py-3 rounded-lg shadow-lg  transition flex items-center">
+                <i class="fa-solid fa-comments"></i>
+                <div
+                    class="w-fit max-w-0 h-fit whitespace-nowrap overflow-hidden group-hover:pl-2 group-hover:max-w-xs transition-all duration-1000 ease-in-out">
+                    <span class="text-shadow-sm">Get a Quote</span>
+                </div>
+
+            </button>
+        </a>
+    </div>
+    <div class="inset-0 fixed z-60 h-full w-full bg-black/60 hidden" id="overlay">
+        <div id="pop-up-form" class="fixed top-1/2 xl:right-1/2 transform xl:translate-x-1/2 -translate-y-1/2 
+            bg-white rounded-sm shadow-lg w-11/12 
+            md:w-8/12 xl:w-6/12 z-50 transition-all duration-700 ease-out flex">
+            <div class="hidden md:block overflow-hiddenj w-1/2">
+                <img src="assets/categories/hospitality.jpg" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 w-full md:w-1/2">
+
+                <form action="pop-up-mail.php" method="post" id="contactForm" class="">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-2xl font-medium text-space-vagues">GET IN TOUCH</h2>
+                        <button type="button" id="closeBtn"
+                            class=" hover:text-primary text-space-vagues text-2xl font-bold hover:rotate-90 transition-all duration-500"
+                            aria-label="Close">&times;</button>
+                    </div>
+                    <div class="flex flex-col mt-4">
+                        <label for="name" class="text-sm pb-0.5 pl-0.5 text-gray-400">Name</label>
+                        <input type="text" id="name" name="name" required
+                            class="border rounded-md px-3 py-1.5  placeholder:text-sm placeholder:text-gray-300 outline-0 border-gray-200" />
+                    </div>
+                    <div class="flex flex-col mt-2">
+                        <label for="email" class="text-sm pb-0.5 pl-0.5 text-gray-400">Email</label>
+                        <input type="email" id="email" name="email" required
+                            class="border rounded-md px-3 py-1.5  placeholder:text-sm placeholder:text-gray-300 outline-0 border-gray-200" />
+                    </div>
+                    <div class="flex flex-col mt-2">
+                        <label for="phone" class="text-sm pb-0.5 pl-0.5 text-gray-400">Mobile No.</label>
+                        <input type="text" id="phone" name="phone" inputmode="numeric" pattern="[0-9]*"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="10" required
+                            class="border rounded-md px-3 py-1.5  placeholder:text-sm placeholder:text-gray-300 outline-0 border-gray-200" />
+                    </div>
+                    <div class="flex flex-col mt-2">
+                        <label for="subject" class="text-sm pb-0.5 pl-0.5 text-gray-400">Subject</label>
+                        <input type="text" id="subject" name="subject" required
+                            class="border rounded-md px-3 py-1.5  placeholder:text-sm placeholder:text-gray-300 outline-0 border-gray-200" />
+                    </div>
+                    <div class="flex flex-col mt-2">
+                        <label for="message" class="text-sm pb-0.5 pl-0.5 text-gray-400">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                            class="border rounded-md px-3 py-1.5  placeholder:text-sm placeholder:text-gray-300 outline-0 border-gray-200"></textarea>
+                    </div>
+                    <button class="mt-4 px-6 lg:px-8 py-3 w-full rounded-md outline-none btn btn-dark order-1 lg:order-0">
+                        <span class="z-10 relative text-xs lg:text-base font-light">Submit</span>
+                    </button>
+                    <div id="errorMsg" style="color:red; margin-top:10px;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const overlay = document.getElementById("overlay");
+            const popupTrigger = document.getElementById("pop-up"); // Renamed 'popup' to 'popupTrigger' for clarity
+            const popUpForm = document.getElementById("pop-up-form");
+            const nameInput = document.getElementById("name");
+            const closeBtn = document.getElementById("closeBtn");
+
+            // --- Helper Function for Modal State ---
+            function toggleModal(open) {
+                if (open) {
+                    // Open the modal
+                    overlay.classList.remove("hidden");// Standardized transform
+                    document.body.style.overflow = "hidden";
+
+                    // A11y: Set focus to the first input
+                    // nameInput.focus();
+                } else {
+                    // Close the modal
+                    overlay.classList.add("hidden");
+                    document.body.style.overflow = "auto";
+                }
+            }
+
+            // --- 1. Initial Timed Pop-up ---
+            setTimeout(function () {
+                if (window.location.pathname !== '/edifice/edifice/index.php' && window.location.pathname !== '/edifice/edifice/') {
+                    return;
+                }
+                if (overlay.classList.contains("hidden")) {
+                    toggleModal(true);
+                }
+            }, 3000);
+
+            // --- 2. Button Click Handler ---
+            popupTrigger.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default link behavior
+                const isHidden = overlay.classList.contains("hidden");
+                toggleModal(isHidden);
+            });
+
+            // --- 3. Close Handlers ---
+
+            // Close when clicking the dark overlay
+            overlay.addEventListener('click', (e) => {
+                // Ensure the click was directly on the overlay, not the form itself
+                if (e.target === overlay) {
+                    toggleModal(false);
+                }
+            });
+            closeBtn.addEventListener('click', () => {
+                toggleModal(false);
+            });
+
+            // A11y: Close when pressing the ESC key
+            document.addEventListener('keydown', (e) => {
+                // Check if the modal is open and the key pressed is Escape (key code 27 is deprecated, use 'Escape')
+                if (!overlay.classList.contains("hidden") && e.key === 'Escape') {
+                    toggleModal(false);
+                    // Return focus to the trigger button if it was the last focused element before the form opened
+                    popupTrigger.focus();
+                }
+            });
+        });
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            let errors = [];
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            // Name validation
+            if (name.length < 3) {
+                errors.push("Name must be at least 3 characters.");
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errors.push("Please enter a valid email.");
+            }
+
+            // Phone number validation (10 digits)
+            if (phone.length !== 10) {
+                errors.push("Mobile number must be exactly 10 digits.");
+            }
+
+            // Subject
+            if (subject.length < 3) {
+                errors.push("Subject must be at least 3 characters.");
+            }
+
+            // Message
+            if (message.length < 5) {
+                errors.push("Message must be at least 5 characters.");
+            }
+
+            // Display errors
+            if (errors.length > 0) {
+                e.preventDefault();
+                document.getElementById("errorMsg").innerHTML = errors.join("<br>");
+            }
+        });
+
+
+
+    </script>
+    <div class="fixed bottom-8 left-8 3xl:left-12 z-100 transition-all duration-200" id="fixed-icon">
+        <div class="flex flex-col gap-y-4">
+            <a href=""
+                class="w-10 h-10 3xl:w-14 3xl:h-14 text-2xl 3xl:text-4xl flex justify-center items-center rounded-md bg-[#53cd60] text-white hover:bg-[hsl(126,55%,40%)] transition-all duration-200 ease-in"><i
+                    class="fa-brands fa-whatsapp"></i></a>
+            <a href=""
+                class="w-10 h-10 3xl:w-14 3xl:h-14 text-2xl 3xl:text-4xl flex justify-center items-center rounded-md bg-blue-400 text-white hover:bg-blue-500 transition-all duration-200 ease-in"><i
+                    class="fa-solid fa-phone"></i></a>
+
+        </div>
+    </div>
+    <div class="top-header bg-space-vagues w-full py-2 hidden md:block px-8 lg:px-16 xl:px-20 2xl:px-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between">
+                <div class="social flex gap-3">
+                    <a href="#!"
+                        class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-blue-800 text-xs 3xl:text-lg transition duration-200"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#!"
+                        class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-pink-600 text-xs 3xl:text-lg transition duration-200"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#!"
+                        class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-blue-700 text-xs 3xl:text-lg transition duration-200"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#!"
+                        class="w-8 h-8 3xl:w-10 3xl:h-10 text-white flex items-center justify-center border border-gray-300/20 rounded-full hover:bg-white hover:text-gray-800 text-xs 3xl:text-lg transition duration-200"><i
+                            class="fa-brands fa-x-twitter"></i></a>
+                </div>
+                <div class="flex gap-4">
+                    <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in text-sm">
+                        <i class="fa-solid fa-envelope mr-1"></i><a href="mailto:"
+                            class="font-light tracking-wider">info@spacevogues.com</a>
+                    </p>
+                    <div class="h-100% border border-gray-300/20 ">
+
+                    </div>
+                    <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in text-sm">
+                        <i class="fa-solid fa-phone mr-1"></i><a href="tel:" class="font-light tracking-wider">+91-92115
+                            15668</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <header x-data="{ scrolled: false }"
+        x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 50 })"
+        :class="scrolled ? 'bg-white shadow-md' : 'bg-white'"
+        class="sticky top-0 left-0 w-full z-50 transition duration-300 ease-in-out shadow-md">
+        <div class="px-4 md:px-8 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto flex justify-between xl:justify-between items-center py-3">
+                <!-- DESKTOP NAV -->
+
+                <!-- LOGO -->
+                <a href="index.php">
+                    <img alt="Space Vagues" class="transition duration-300 ease-in-out h-16 md:h-18 xl:h-12 2xl:h-18"
+                        src="./assets/logo.avif">
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <nav class="hidden lg:flex space-x-12 items-center font-medium text-gray-700">
+                    <a href="index.php"
+                        class="nav-link xl:text-sm 2xl:text-base transition font-['Libertinus Sans'] tracking-wider  scroll ">Home</a>
+                    <a href="about.php" class="nav-link tracking-wider xl:text-sm 2xl:text-base transition">About
+                        Us</a>
+
+                    <!-- Submenu Example -->
+                    <div class="relative group">
+                        <a href="interior.php" class="nav-link  flex items-center gap-1 tracking-wider xl:text-sm 2xl:text-base transition">
+                            Our Categories
+                            <!-- Down Arrow -->
+                            <svg class="w-4 h-4 group-hover:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                            <!-- Up Arrow -->
+                            <svg class="w-4 h-4 hidden group-hover:inline-block" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                            </svg>
+                        </a>
+                        <!-- Dropdown -->
+                        <div :class="scrolled ? 'xl:top-17 2xl:top-22' : ''"
+                            class="fixed w-full mt-2 left-0 bg-white border border-gray-100 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 ease-in px-20 xl:px-20 z-1000">
+                            <div class="max-w-7xl mx-auto py-12">
+                                <div class="grid xl:grid-cols-4 gap-8">
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/corporate1.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Corporate
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/co-working2.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Co-working
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/educational1.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Education
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/hospitality1.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wide uppercase  text-white text-shadow-md">Hospitality
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/airport1.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Airport
+                                                    Furniture </a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/healthcare.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Healthcare
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/categories/loose-furniture2.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white text-shadow-md">Loose
+                                                    Furniture</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!--  -->
+                                    <div class="group">
+                                        <div class="w-full overflow-hidden relative">
+                                            <img src="assets/matressess1.jpg" alt=""
+                                                class="w-full h-[200px] 2xl:h-72 object-cover">
+                                            <div class="py-2 absolute bottom-0 left-0 right-0 w-full px-3 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                                <a href=""
+                                                    class="text-sm 2xl:text-base inline-block tracking-wider uppercase  text-white">Matressess</a>
+                                                
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <a href="blogs.php" class="nav-link tracking-wider xl:text-sm 2xl:text-base transition">Blogs</a>
+                    <a href="contact.php" class="nav-link tracking-wider xl:text-sm 2xl:text-base transition">Contact
+                        Us</a>
+
+
+                </nav>
+                <button class="px-6 lg:px-8 py-3 2xl:py-4 rounded-full btn btn-light order-1 lg:order-0">
+                    <span class="z-10 relative text-xs xl:text-sm 2xl:text-base font-light"><i class="fa-solid fa-cart-shopping"></i> Shop Now </span>
+                </button>
+
+                <!-- mobile -->
+                <div class="lg:hidden py-5" x-data="{ open: false }">
+                    <button @click="open = !open" class="focus:outline-none">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16">
+                            </path>
+                            <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Mobile Dropdown -->
+                    <div x-show="open" x-transition
+                        class="absolute z-100 top-24 left-0 w-full bg-white border-t border-gray-200 shadow-md"
+                        style="display: none;">
+                        <div class="flex flex-col p-4 space-y-4">
+
+                            <a href="index.html"
+                                class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Home</a>
+                            <a href="about.html"
+                                class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">About
+                                Us</a>
+
+                            <!-- Mobile Submenu Accordion -->
+                            <div x-data="{ openSub: false }">
+                                <button @click="openSub = !openSub"
+                                    class="flex justify-between items-center text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in w-full">
+                                    Our Collection
+                                    <svg :class="{'rotate-180': openSub}" class="w-4 h-4 transform transition-transform"
+                                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                                <div x-show="openSub" x-transition class="pl-4 mt-2 space-y-2" style="display: none;">
+                                    <a href="#!"
+                                        class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Chair</a>
+                                    <a href="#!"
+                                        class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Sofa</a>
+                                    <a href="#!"
+                                        class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Lighting</a>
+                                    <a href="#!"
+                                        class="block text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Accesories</a>
+                                </div>
+                            </div>
+                            <a href="blogs.html"
+                                class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Blogs</a>
+                            <a href="contact.html"
+                                class="text-base text-space-vagues tracking-wider hover:text-primary transition-all duration-200 ease-in">Contact
+                                Us</a>
+                            <div>
+                                <h5 class="text-xl 2xl:text-2xl font-normal mb-4 text-space-vagues tracking-widest">Get
+                                    In Touch</h5>
+                                <div class="flex flex-col gap-y-2 text-space-vagues">
+                                    <p class="font-light"><i class="fa-solid fa-location-dot mr-1 "></i>Khasra
+                                        No. 6, 1, Taj
+                                        Hwy, opposite Gaur City-2, Village, Haibatpur, Noida, Ghaziabad, Uttar Pradesh
+                                        201009
+                                    </p>
+                                    <p class="font-light hover:text-primary transition-all duration-200 ease-in">
+                                        <i class="fa-solid fa-envelope mr-1"></i><a href="mailto:"
+                                            class="font-light tracking-wider">info@spacevogues.com</a>
+                                    </p>
+                                    <p class="font-light hover:text-primary transition-all duration-200 ease-in">
+                                        <i class="fa-solid fa-phone mr-1"></i><a href="tel:"
+                                            class="font-light tracking-wider">+91-92115
+                                            15668</a>
+                                    </p>
+                                </div>
+                                <div class="social flex space-x-3 mt-4 text-white">
+                                    <a href="#!"
+                                        class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-blue-800 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                            class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="#!"
+                                        class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-pink-600 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                            class="fa-brands fa-instagram"></i></a>
+                                    <a href="#!"
+                                        class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-blue-700 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                            class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="#!"
+                                        class="w-10 h-10 3xl:w-14 3xl:h-14 bg-space-vagues flex items-center justify-center border border-gray-300/20 rounded-md 3xl:text-3xl hover:text-gray-900 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                            class="fa-brands fa-x-twitter"></i></a>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="w-full hero">
+            <!-- Slider main container -->
+            <div class="swiper w-full h-fit lg:h-[82vh] xl:h-[83vh] 3xl:h-[85vh] hero-swiper">
+                <!-- Additional required wrapper -->
+                <div class="swiper-wrapper">
+                    <!-- Slides -->
+                    <div class="swiper-slide relative">
+                        <img src="assets/index_images/hero-new-1.jpg" alt="" class="w-full h-full object-cover">
+                        <div
+                            class=" w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="assets/index_images/hero-new-2.jpg" alt="" class="w-full h-full object-cover object-bottom">
+                        <div
+                            class="w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="assets/index_images/hero-new-3.jpg" alt="" class="w-full h-full object-cover object-bottom">
+                        <div
+                            class="w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="assets/index_images/hero-new-5.jpg" alt="" class="w-full h-full object-cover object-bottom">
+                        <div
+                            class="w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="assets/index_images/hero-new-6.jpg" alt="" class="w-full h-full object-cover object-bottom">
+                        <div
+                            class="w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="assets/index_images/hero-new-7.jpg" alt="" class="w-full h-full object-cover object-bottom">
+                        <div
+                            class="w-full h-full bg-space-vagues/20 absolute z-10 bottom-0 px-2 md:px-4 lg:px-16 xl:px-24 2xl:px-24">
+                            <div class="max-w-7xl mx-auto h-full">
+                                <div
+                                    class="max-w-[500px] xl:max-w-[540px] 3xl:max-w-[680px] h-full flex flex-col justify-center md:items-center">
+                                    <h2
+                                        class="text-left text-2xl lg:text-4xl 2xl:text-5xl 3xl:text-6xl text-white font-stretch-normal mt-32 xl:mt-32 2xl:mt-28 3xl:mt-20 mb-4 md:mb-8">
+                                        Lorem ipsum dolor sit amet consectetur.
+                                    </h2>
+                                    <p
+                                        class="text-sm md:text-base xl:text-lg 2xl:text-xl 3xl:text-2xl font-normal leading-tighter text-white">
+                                        Lorem
+                                        ipsum dolor sit amet consectetur adipisicing elit. Sint corporis maxime
+                                        blanditiis veritatis ex, accusantium ullam ab magnam neque minus expedita animi
+                                        voluptate voluptas?</p>
+                                    <div class="w-full flex gap-x-8 mt-8">
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">Contact
+                                                    Us</span>
+                                            </button>
+                                        </a>
+                                        <a href="#!">
+                                            <button
+                                                class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                                <span
+                                                    class="z-10 relative text-sm xl:text-base 3xl:text-xl font-normal">View
+                                                    Our Collections</span>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination mt-12"></div>
+                <!-- If we need navigation buttons -->
+                <div class="swiper-button-prev shadow-md"></div>
+                <div class="swiper-button-next shadow-md"></div>
+            </div>
+
+        </section>
+        <section class="w-full py-10 md:py-16 lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20 ">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+            
+                    <div class="pr-6">
+                        <small class="text-sm small mb-3 text-primary uppercase">About Us</small>
+            
+                        <h2 class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-space-vagues mb-4">
+                            Lorem ipsum dolor sit amet consectetur.</h2>
+            
+                        <p class="text-base lg:text-sm xl:text-base 2xl:text-lg 3xl:text-xl text-gray-700 font-light mb-3 text-justify w-full md:w-5/6 xl:w-11/12">
+                            Lorem
+                            ipsum dolor sit amet consectetur adipisicing elit. Doloribus saepe quos, asperiores
+                            nesciunt beatae incidunt inventore deleniti fugiat debitis corporis? Voluptas optio
+                            officia dolorem?</p>
+                        
+            
+                        <p class="text-base lg:text-sm xl:text-base 2xl:text-lg 3xl:text-xl text-gray-700 font-light mb-6 text-justify w-full md:w-5/6 xl:w-11/12">
+                            Lorem   
+                            ipsum dolor sit amet consectetur adipisicing elit. Doloribus saepe quos, asperiores
+                            nesciunt beatae incidunt inventore deleniti fugiat debitis corporis? Voluptas optio
+                            officia dolorem?</p>
+            
+            
+                        <a href="#!">
+                            <button class="px-6 lg:px-8 py-3 2xl:px-10 2xl:py-4 rounded-full btn btn-light">
+                                <span class="z-10 relative text-sm xl:text-base 3xl:text-xl font-light">Read More</span>
+                            </button>
+                        </a>
+                    </div>
+                    <div class="overflow-hidden h-[480px] lg:h-[560px] xl:h-full mx-auto">
+                        <img src="assets/hologram.png" alt="" class="object-center h-full w-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- collection -->
+        <section class="w-full py-10 md:py-16 lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20 bg-gray-100">
+
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end">
+                    <div class="text-left">
+                        <small class="text-sm small mb-3 text-primary uppercase tracking-wider">Categories</small>
+                        <h2
+                            class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-gray-800">
+                            Our Curated <br class="md:hidden">Categories</h2>
+                    </div>
+                    <a href="#!">
+                        <button class="px-6 py-3 lg:px-8 2xl:py-4 rounded-full btn btn-light">
+                            <span class="z-10 relative text-xs font-light lg:text-base">View Our Collections</span>
+                        </button>
+                    </a>
+                </div>
+                <div class="grid grid-cols-12 gap-4 md:gap-6 xl:gap-6 2xl:gap-8 items-center mt-12">
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/corporate.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3  lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">Corporate Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full overflow-hidden relative">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/co-working2.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Co-working Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/educational.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Education Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-6">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/hospitality.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Hospitality Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-6">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/airport.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Airport Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/healthcare.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Healthcare Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full overflow-hidden relative">
+                            <div class="img-wrapper h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/categories/loose-furniture1.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">
+                                    Loose Furniture</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 md:col-span-4">
+                        <div class="group w-full relative overflow-hidden">
+                            <div class="img-wrapper  h-60 md:h-80 2xl:h-[440px] w-full overflow-hidden ">
+                                <img src="assets/matressess.jpg" alt="img"
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-700 grayscale-25 group-hover:grayscale-0">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 w-full p-6 px-3 lg:p-8 bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 text-white transition-all duration-500 ease-in-out ">
+                                <h2 class="font-light text-sm md:text-xl xl:text-2xl tracking-wider whitespace-nowrap">Matresses</h2>
+                                <!-- <p class="mt-4 text-sm lg:text-base 2xl:text-lg max-w-md">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p> -->
+                    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- process -->
+        <section class="w-full py-10 md:py-16 lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end">
+                    <div class="text-left">
+                        <small class="text-sm small mb-3 text-primary uppercase">Process</small>
+                        <h2
+                            class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-gray-800">
+                            How We <br class="md:hidden">Work?</h2>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    <div class="w-full overflow-hidden group relative">
+                        <img src="assets/index_images/chair2.jpg" alt=""
+                            class="w-full h-[250px] md:h-full lg:h-80 scale-102 group-hover:scale-98 hover:scale-98 transition-all duration-700">
+                    </div>
+                    <div class="w-full overflow-hidden group relative bg-gray-50 p-8">
+                        <div class="overflow-hidden my-4 flex w-full justify-center items-center">
+                            <img src="assets/index_images/expertise.png" alt=""
+                                class="w-24 h-24 opacity-80 group-hover:opacity-100 transition-all duration-500">
+                        </div>
+                        <h5 class="text-center text-xl lg:text-xl 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                        <p
+                            class="text-center text-sm text-gray-700 lg:text-xs xl:text-sm 2xl:text-sm 3xl:text-base font-light">
+                            Lorem
+                            ipsum dolor
+                            sit amet
+                            consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                            fuga atque!</p>
+                    </div>
+                    <div class="w-full overflow-hidden group relative">
+                        <img src="assets/index_images/hero-4.avif" alt=""
+                            class="w-full h-[250px] md:h-full lg:h-80 scale-102 group-hover:scale-98 hover:scale-98 transition-all duration-700">
+                    </div>
+                    <div class="w-full overflow-hidden group relative bg-gray-50 p-8">
+                        <div class="overflow-hidden my-4 flex w-full justify-center items-center">
+                            <img src="assets/index_images/expertise.png" alt=""
+                                class="w-24 h-24 opacity-80 group-hover:opacity-100 transition-all duration-500">
+                        </div>
+                        <h5 class="text-center text-xl lg:text-xl 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                        <p
+                            class="text-center text-sm text-gray-700 lg:text-xs xl:text-sm 2xl:text-sm 3xl:text-base font-light">
+                            Lorem
+                            ipsum dolor
+                            sit amet
+                            consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                            fuga atque!</p>
+                    </div>
+                    <div class="w-full overflow-hidden group relative">
+                        <img src="assets/index_images/hero-2.jpg" alt=""
+                            class="w-full h-[250px] md:h-full lg:h-80 scale-102 group-hover:scale-98 hover:scale-98 transition-all duration-700">
+                    </div>
+                    <div class="w-full overflow-hidden group relative bg-gray-50 p-8">
+                        <div class="overflow-hidden my-4 flex w-full justify-center items-center">
+                            <img src="assets/index_images/affordable.png" alt=""
+                                class="w-24 h-24 opacity-80 group-hover:opacity-100 transition-all duration-500">
+                        </div>
+                        <h5 class="text-center text-xl lg:text-xl 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                        <p
+                            class="text-center text-sm text-gray-700 lg:text-xs xl:text-sm 2xl:text-sm 3xl:text-base font-light">
+                            Lorem
+                            ipsum dolor
+                            sit amet
+                            consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                            fuga atque!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- parallax for CTA -->
+        <section class="w-full bg-fixed bg-cover bg-no-repeat h-[80vh]" style="background-image: url('assets/index_images/parallax2.webp');">
+            <div class="w-full h-full py-10 lg:py-20 2xl:py-28 px-2 md:px-4 lg:px-16 xl:px-20 2xl:px-20 bg-space-vagues/64">
+                <div class="max-w-7xl mx-auto h-full">
+                    <div class="text-center flex flex-col justify-center items-center h-full">
+                        <small class="text-sm small text-primary uppercase tracking-wider text-shadow-md">Testimonials</small>
+                        <h2 class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-white mb-4 tracking-wider text-shadow-md text-center">Lorem ipsum dolor sit.</h2>
+                        <p class="text-gray-50 text-base max-w-3xl mx-auto mb-8 text-shadow-sm">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ab repellendus reprehenderit veritatis officia voluptas. Voluptate laudantium illum hic distinctio quae quis perferendis tempore ad?</p>
+                        <a href="#!">
+                        <button class="px-6 lg:px-8 py-3 2xl:py-4 rounded-full btn btn-light">
+                            <span class="z-10 relative text-xs lg:text-base font-light">Get In Touch</span>
+                        </button>
+                    </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- why choose us -->
+        <section class="w-full py-10 md:py-16lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-x-8 space-y-8 lg:space-y-0 items-center">
+                    <div>
+                        <div class="">
+                            <small class="text-sm small mb-3 text-primary">EDGE</small>
+                            <h2
+                                class="whitespace-nowrap text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-gray-800 mb-4">
+                                Why Choose Us</h2>
+                            <p
+                                class="max-w-[600px] 3xl:max-w-[480px] font-light text-base lg:text-sm xl:text-base 2xl:text-lg 3xl:text-xl text-gray-700">
+                                Lorem, ipsum dolor
+                                sit amet consectetur adipisicing elit. Quae illum temporibus quia molestiae possimus
+                                voluptatibus. Voluptate.</p>
+                        </div>
+                        <div class="grid grid-cols-2 mt-7 xl:mt-10 gap-4 md:w-5/6 w-full lg:w-full">
+                            <div class="flex flex-col p-2">
+                                <img src="assets/index_images/delivery.png" alt=""
+                                    class="w-12 h-12 xl:w-16 xl:h-16 mb-4">
+                                <h5 class="text-xl lg:text-lg 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                                <p class="text-sm text-gray-700 lg:text-xs 2xl:text-sm 3xl:text-base font-light">Lorem
+                                    ipsum dolor
+                                    sit amet
+                                    consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                                    fuga atque!</p>
+                            </div>
+                            <div class="flex flex-col p-2">
+                                <img src="assets/index_images/affordable.png" alt=""
+                                    class="w-12 h-12 xl:w-16 xl:h-16 mb-4">
+                                <h5 class="text-xl lg:text-lg 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                                <p class="text-sm text-gray-700 lg:text-xs 2xl:text-sm 3xl:text-base font-light">Lorem
+                                    ipsum dolor
+                                    sit amet
+                                    consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                                    fuga atque!</p>
+                            </div>
+                            <div class="flex flex-col p-2">
+                                <img src="assets/index_images/expertise.png" alt=""
+                                    class="w-12 h-12 xl:w-16 xl:h-16 mb-4">
+                                <h5 class="text-xl lg:text-lg 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                                <p class="text-sm text-gray-700 lg:text-xs 2xl:text-sm 3xl:text-base font-light">Lorem
+                                    ipsum dolor
+                                    sit amet
+                                    consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                                    fuga atque!</p>
+                            </div>
+                            <div class="flex flex-col p-2">
+                                <img src="assets/index_images/sustainable.png" alt=""
+                                    class="w-12 h-12 xl:w-16 xl:h-16 mb-4">
+                                <h5 class="text-xl lg:text-lg 2xl:text-xl font-normal mb-2">Lorem, ipsum.</h5>
+                                <p class="text-sm text-gray-700 lg:text-xs 2xl:text-sm 3xl:text-base font-light">Lorem
+                                    ipsum dolor
+                                    sit amet
+                                    consectetur adipisicing elit. Est molestiae dignissimos facere magnam architecto
+                                    fuga atque!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full h-[400px] lg:h-full overflow-hidden group">
+                        <img src="assets/index_images/why.jpg" alt=""
+                            class="w-full h-full object-bottom-left object-cover lg:object-fill hover:scale-110 group-hover:scale-110 transition-all duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- testimonials -->
+        <section class="w-full  bg-gray-100 bg-fixed bg-cover bg-no-repeat"
+            style="background-image: url(assets/index_images/hero-4.avif);">
+            <div class="w-full h-full bg-space-vagues/64 py-10 lg:py-20 2xl:py-28 px-2 md:px-4 lg:px-16 xl:px-20 2xl:px-20">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-left">
+                        <small class="text-sm small mb-4 text-primary uppercase">Testimonials</small>
+                        <h2 class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-white">
+                            What <br class="hidden"><span class="text-gray-50">Our Clients Say</span></h2>
+                    </div>
+                    <div class="w-full mt-12">
+                        <!-- Slider main container -->
+                        <div class="swiper testimonial-swiper w-full h-fit">
+                            <!-- Additional required wrapper -->
+                            <div class="swiper-wrapper">
+                                <!-- Slides -->
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi1.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi2.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi3.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi4.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi4.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi5.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi6.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div
+                                        class="border border-gray-300 group relative overflow-hidden rounded-2xl bg-transparent">
+                                        <div class="w-full flex gap-8 items-center">
+                                            <div class="p-4 2xl:p-6 bg-[rgba(255,255,255,0.1)] rounded-r-full ">
+                                                <img src="assets/index_images/testi7.png" alt=""
+                                                    class="w-[90px] h-[90px] 2xl:w-[100px] 2xl:h-[100px] rounded-full object-contain">
+                                            </div>
+                                            <div class="">
+                                                <h5 class="text-2xl text-gray-100 mb-2">Jenny wilson</h5>
+                                                <p class="text-lg text-gray-300 mb-2">Interior Designer</p>
+                                                <div class="flex gap-2 text-xl text-primary items-center">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <span class="text-gray-100">5.0</span>
+                                                </div>
+                                            </div>
+                                            <div
+                                                class="text-3xl text-gray-100 bg-[rgba(255,255,255,0.1)] flex items-center justify-center rounded-full w-12 h-12 2xl:w-16 2xl:h-16 absolute right-6 top-10">
+                                                <i class="fa-solid fa-quote-left"></i>
+                                            </div>
+                                        </div>
+                                        <div class="p-4 xl:py-5 2xl:py-8">
+                                            <p class="text-gray-50 text-base">Lorem ipsum dolor sit, amet consectetur
+                                                adipisicing elit. Repellendus maiores
+                                                expedita accusamus cupiditate ad laborum, deleniti earum quam, aliquam
+                                                ex
+                                                asperiores voluptas aperiam rem?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- If we need pagination -->
+                            <div class="swiper-pagination mt-12"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- our projects -->
+        <section class="w-full bg-gray-100 py-10 md:py-16 lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end">
+                    <div class="text-left">
+                        <small class="text-sm small mb-4 text-primary">Portfolio</small>
+                        <h2
+                            class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-gray-800">
+                            Discover <br class="md:hidden"><span class="text-gray-900">Our Projects</span></h2>
+                    </div>
+                    <a href="#!">
+                        <button class="px-6 lg:px-8 py-3 2xl:py-4 rounded-full btn btn-light">
+                            <span class="z-10 relative text-xs lg:text-base font-light">View All Projects</span>
+                        </button>
+                    </a>
+                </div>
+                <div class="grid md:grid-cols-3 mt-10 md:gap-8">
+                    <div class="overflow-hidden">
+                        <div class="group relative h-80 xl:h-[400px] 2xl:h-[480px] w-full overflow-hidden">
+                            <img src="assets/index_images/sofa3.jpg" alt=""
+                                class="w-full h-full object-fill group-hover:scale-110 transition-all grayscale-25 group-hover:grayscale-0 duration-500 ease-linear">
+                            <div
+                                class="absolute left-0 right-0 bottom-0 w-full bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 translate-y-100 group-hover:translate-y-0 transition-all duration-500 ease-in-out">
+                                <h3 class="text-left text-2xl p-8 text-white tracking-wider">Project 1MA42</h3>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="overflow-hidden">
+                        <div class="group relative h-80 xl:h-[400px] 2xl:h-[480px] w-full overflow-hidden">
+                            <img src="assets/index_images/sofa1.jpg" alt=""
+                                class="w-full h-full object-fill group-hover:scale-110 transition-all ease-in-out grayscale-25 group-hover:grayscale-0 duration-500">
+                            <div
+                                class="absolute left-0 right-0 bottom-0 w-full bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 translate-y-100 group-hover:translate-y-0 transition-all duration-500 ease-in-out">
+                                <h3 class="text-left text-2xl p-8 text-white tracking-wider">Project 1MA42</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-hidden">
+                        <div class="group relative h-80 xl:h-[400px] 2xl:h-[480px] w-full overflow-hidden">
+                            <img src="assets/index_images/sofa2.jpeg" alt=""
+                                class="w-full h-full object-fill group-hover:scale-110 transition-all ease-in-out grayscale-25 group-hover:grayscale-0 duration-500">
+                            <div
+                                class="absolute left-0 right-0 bottom-0 w-full bg-[linear-gradient(180deg,transparent_0%,#1a1a1a_100%)] bg-opacity-50 translate-y-100 group-hover:translate-y-0 transition-all duration-500 ease-in-out">
+                                <h3 class="text-left text-2xl p-8 text-white tracking-wider">Project 1MA42</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- blog -->
+        <section class="w-full py-10 md:py-16 lg:py-20 2xl:py-28 px-3 md:px-6 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex justify-between items-end">
+                    <div class="text-left">
+                        <small class="text-sm small mb-4 text-primary">BLOGS</small>
+                        <h2
+                            class="text-4xl md:text-3xl lg:text-4xl 2xl:text-5xl font-light leading-tight text-gray-800">
+                            Latest <br class="md:hidden"><span class="text-gray-900">News & Blogs</span></h2>
+                    </div>
+                    <a href="#!">
+                        <button class="px-6 lg:px-8 py-3 2xl:py-4 rounded-full btn btn-light">
+                            <span class="z-10 relative text-xs lg:text-base font-light">View All Blogs</span>
+                        </button>
+                    </a>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 mt-12 gap-8">
+                    <div class="group overflow-hidden ">
+                        <a href="#!">
+                            <div class="w-full overflow-hidden relative h-[280px] mb-4 rounded-xl">
+                                <img src="assets/blogs/blog1.webp" alt=""
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-500 ease-linear ">
+                                <div class="absolute z-10 bottom-0 left-0 bg-space-vagues px-4 py-1.5 rounded-tr-xl">
+                                    <small class="font-stretch-normal text-white">October 22, 2025</small>
+                                </div>
+                            </div>
+                            <div class="px-3 pb-1">
+                                <!-- <h5 class="text-2xl text-gray-800 mb-2 font-light">Lorem ipsum dolor sit amet
+                                    consectetur
+                                    adipisicing.</h5> -->
+                                <h3 class="text-base text-gray-800 mb-4 font-light text-justify">Lorem, ipsum dolor sit
+                                    amet
+                                    consectetur
+                                    adipisicing elit. Vero est
+                                    tempore, perspiciatis dolorum veritatis necessitatibus eum.</h3>
+                                <a href="#!">
+                                    <button class="px-8 py-3 2xl:py-3 rounded-full btn btn-light">
+                                        <span class="z-10 relative font-light">Read More</span>
+                                    </button>
+                                </a>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="group overflow-hidden ">
+                        <a href="#!">
+                            <div class="w-full overflow-hidden relative h-[280px] mb-4 rounded-xl">
+                                <img src="assets/blogs/blog2.jpg" alt=""
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-500 ease-linear ">
+                                <div class="absolute z-10 bottom-0 left-0 bg-space-vagues px-4 py-1.5 rounded-tr-xl">
+                                    <small class="font-stretch-normal text-white">October 22, 2025</small>
+                                </div>
+                            </div>
+                            <div class="px-3 pb-1">
+                                <h3 class="text-base text-gray-800 mb-4 font-light text-justify">Lorem, ipsum dolor sit
+                                    amet
+                                    consectetur
+                                    adipisicing elit. Vero est
+                                    tempore, perspiciatis dolorum veritatis necessitatibus eum.</h3>
+                                <a href="#!">
+                                    <button class="px-8 py-3 2xl:py-3 rounded-full btn btn-light">
+                                        <span class="z-10 relative font-light">Read More</span>
+                                    </button>
+                                </a>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="group overflow-hidden ">
+                        <a href="#!">
+                            <div class="w-full overflow-hidden relative h-[280px] mb-4 rounded-xl">
+                                <img src="assets/blogs/blog3.jpg" alt=""
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-500 ease-linear ">
+                                <div class="absolute z-10 bottom-0 left-0 bg-space-vagues px-4 py-1.5 rounded-tr-xl">
+                                    <small class="font-stretch-normal text-white">October 22, 2025</small>
+                                </div>
+                            </div>
+                            <div class="px-3 pb-1">
+                                <h3 class="text-base text-gray-800 mb-4 font-light text-justify">Lorem, ipsum dolor sit
+                                    amet
+                                    consectetur
+                                    adipisicing elit. Vero est
+                                    tempore, perspiciatis dolorum veritatis necessitatibus eum.</h3>
+                                <a href="#!">
+                                    <button class="px-8 py-3 rounded-full btn btn-light">
+                                        <span class="z-10 relative font-light">Read More</span>
+                                    </button>
+                                </a>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="group overflow-hidden hidden md:block lg:hidden ">
+                        <a href="#!">
+                            <div class="w-full overflow-hidden relative h-[280px] mb-4 rounded-xl">
+                                <img src="assets/blogs/blog1.webp" alt=""
+                                    class="w-full h-full object-cover group-hover:scale-110 hover:scale-110 transition-all duration-500 ease-linear ">
+                                <div class="absolute z-10 bottom-0 left-0 bg-space-vagues px-4 py-1.5 rounded-tr-xl">
+                                    <small class="font-stretch-normal text-white">October 22, 2025</small>
+                                </div>
+                            </div>
+                            <div class="px-3">
+                                <!-- <h5 class="text-2xl text-gray-800 mb-2 font-light">Lorem ipsum dolor sit amet
+                                    consectetur
+                                    adipisicing.</h5> -->
+                                <h3 class="text-base text-gray-800 mb-4 font-light text-justify">Lorem, ipsum dolor sit
+                                    amet
+                                    consectetur
+                                    adipisicing elit. Vero est
+                                    tempore, perspiciatis dolorum veritatis necessitatibus eum.</h3>
+                                <a href="#!">
+                                    <button class="px-8 py-3 2xl:py-4 rounded-full btn btn-light">
+                                        <span class="z-10 relative font-light">Read More</span>
+                                    </button>
+                                </a>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- footer starts here -->
+    <footer class="w-full relative bg-cover bg-fixed bg-no-repeat bg-gray-800"
+        style="background-image: url(assets/index_images/footer.webp);">
+        <div
+            class="w-full h-full bg-space-vagues/64  pt-10 lg:pt-20 2xl:pt-28 px-2 md:px-4 lg:px-16 xl:px-20 2xl:px-20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-12 gap-6 mb-12">
+                    <div class="col-span-12 lg:col-span-4  relative -top-8">
+                        <a href="" class="mb-3 block">
+                            <img src="assets/logow.avif" alt="logo" class="w-40">
+                        </a>
+                        <p class="font-light text-base 2xl:text-base text-white/90">Lorem ipsum dolor sit amet
+                            consectetur, adipisicing elit. Iusto debitis, aspernatur beatae,
+                            libero in consequatur tenetur pariatur ex id placeat qui accusantium omnis nostrum?</p>
+                        <p class="font-light text-base 2xl:text-base text-white/90">Lorem, ipsum dolor sit amet
+                            consectetur adipisicing elit.</p>
+
+                    </div>
+                    <div class="col-span-12 md:col-span-7 lg:col-span-5">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="lg:ml-8">
+                                <h5 class="text-xl 2xl:text-2xl font-light mb-4 text-white tracking-widest">Quick Links
+                                </h5>
+                                <div class="flex flex-col gap-y-2 text-white/90 text-base">
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Home</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">About
+                                        Us</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Contact
+                                        Us</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Blogs</a>
+                                </div>
+                            </div>
+                            <div class="md:-ml-8 lg:ml-0">
+                                <h5 class="text-xl 2xl:text-2xl font-light mb-4 text-white tracking-widest">Our
+                                    Collections</h5>
+                                <div class="flex flex-col gap-y-2 text-white/90 text-base">
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Corporates
+                                        Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Co-Working
+                                        Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Education
+                                        Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Hospitality
+                                        Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Air
+                                        Port Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Health
+                                        Care Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">
+                                        Loose Furniture</a>
+                                    <a href=""
+                                        class="font-light tracking-wider hover:text-primary transition-all duration-200 ease-in">Matresses</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-12 md:col-span-5 lg:col-span-3">
+                        <h5 class="text-xl 2xl:text-2xl font-light mb-4 text-white tracking-widest">Follow Us</h5>
+                        <div class="flex flex-col gap-y-2 text-gray-200 text-base">
+                            <p class="font-light text-white/90"><i
+                                    class="fa-solid fa-location-dot mr-1 text-white/90"></i>Khasra No. 6, 1, Taj
+                                Hwy, opposite Gaur City-2, Village, Haibatpur, Noida, Ghaziabad, Uttar Pradesh 201009
+                            </p>
+                            <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in">
+                                <i class="fa-solid fa-envelope mr-1"></i><a href="mailto:"
+                                    class="font-light tracking-wider">info@spacevogues.com</a>
+                            </p>
+                            <p class="text-white/90 font-light hover:text-primary transition-all duration-200 ease-in">
+                                <i class="fa-solid fa-phone mr-1"></i><a href="tel:"
+                                    class="font-light tracking-wider">+91-92115 15668</a>
+                            </p>
+                        </div>
+                        <div class="social flex space-x-3 mt-4 text-white/90">
+                            <a href="#!"
+                                class="w-10 h-10 3xl:w-14 3xl:h-14 bg-[rgba(255,255,255,0.2)] flex items-center justify-center shadow-xs rounded-md 3xl:text-3xl hover:text-blue-800 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#!"
+                                class="w-10 h-10 3xl:w-14 3xl:h-14 bg-[rgba(255,255,255,0.2)] flex items-center justify-center shadow-xs rounded-md 3xl:text-3xl hover:text-pink-600 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#!"
+                                class="w-10 h-10 3xl:w-14 3xl:h-14 bg-[rgba(255,255,255,0.2)] flex items-center justify-center shadow-xs rounded-md 3xl:text-3xl hover:text-blue-700 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                    class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#!"
+                                class="w-10 h-10 3xl:w-14 3xl:h-14 bg-[rgba(255,255,255,0.2)] flex items-center justify-center shadow-xs rounded-md 3xl:text-3xl hover:text-gray-900 hover:bg-white transition-all duration-300 ease-in-out"><i
+                                    class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="border-t border-gray-200/20 py-3">
+                    <p class="text-center text-sm font-light text-gray-200">Copyright <strong>©</strong> All Rights
+                        reserved. Powered & Designed By
+                        <a href="https://rantechnology.in" target="_blank"
+                            class="uppercase text-[17px] hover:text-primary transition-all duration-200 ease-linear tracking-widest">Rantechnology</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@beta/bundled/locomotive-scroll.min.js"></script>
+    <script>
+        (function () {
+            const locomotiveScroll = new LocomotiveScroll();
+        })();
+    </script>
+    <script>
+        const heroSwiper = new Swiper('.hero-swiper', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: true,
+
+            // If we need pagination
+
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+
+            // Navigation arrows
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+
+            // And if we need scrollbar
+            scrollbar: {
+                el: '.swiper-scrollbar',
+            },
+        });
+        const testimonialSwiper = new Swiper('.testimonial-swiper', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 24,
+
+            // If we need pagination
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 1,
+                    spaceBetween: 16,
+                },
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                },
+                1024: {
+                    slidesPerView: 2,
+                    spaceBetween: 32,
+                },
+            },
+        });
+    </script>
+
+</body>
+
+</html>
