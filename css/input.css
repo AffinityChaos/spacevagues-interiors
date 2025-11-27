@@ -64,6 +64,7 @@
     z-index: 0;
     border:none;
     outline:solid var(--color-primary);
+    outline-width: thin;
 }
 
 /* Ripple-like hover effect */
