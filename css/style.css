@@ -1733,6 +1733,16 @@
       height: calc(var(--spacing) * 60);
     }
   }
+  .\32 xl\:h-64 {
+    @media (width >= 90rem) {
+      height: calc(var(--spacing) * 64);
+    }
+  }
+  .\32 xl\:h-68 {
+    @media (width >= 90rem) {
+      height: calc(var(--spacing) * 68);
+    }
+  }
   .\32 xl\:h-72 {
     @media (width >= 90rem) {
       height: calc(var(--spacing) * 72);
@@ -1862,6 +1872,11 @@
   .\33 xl\:h-14 {
     @media (width >= 96rem) {
       height: calc(var(--spacing) * 14);
+    }
+  }
+  .\33 xl\:h-72 {
+    @media (width >= 96rem) {
+      height: calc(var(--spacing) * 72);
     }
   }
   .\33 xl\:h-\[85vh\] {
